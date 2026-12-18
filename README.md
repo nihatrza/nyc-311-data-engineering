@@ -36,6 +36,20 @@ The project covers API ingestion, cloud object storage, schema standardization, 
 
 ---
 
+## 🌐 Live Interactive Dashboard
+
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-View_Analytics-FFD700?style=for-the-badge)](https://nyc311-analytics.tail5582d5.ts.net/superset/dashboard/nyc-311-analytics/?standalone=1)
+
+Explore 45.9 million NYC 311 service requests through an interactive Apache Superset dashboard featuring 17 analytical visualizations.
+
+- **Hosting:** Oracle Cloud Infrastructure
+- **Visualization:** Apache Superset
+- **Analytics Database:** DuckDB
+- **Secure Public Access:** Tailscale Funnel (HTTPS)
+- **Authentication:** No login required for dashboard viewers.
+
+---
+
 ## Project Overview
 
 NYC 311 is New York City's non-emergency service request system, covering complaints and requests related to housing, transportation, sanitation, noise, infrastructure, and other public services.
