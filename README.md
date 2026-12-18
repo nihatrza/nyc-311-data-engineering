@@ -1,4 +1,8 @@
-﻿# NYC 311 — End-to-End Data Engineering
+# 🏙️ NYC 311 — End-to-End Data Engineering & Analytics
+
+### 45.9M+ Service Requests · Medallion Architecture · Cloud-Hosted BI Dashboard
+
+*From raw NYC Open Data to interactive analytics: Socrata API → AWS S3 → Polars → DuckDB → Apache Superset*
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![AWS S3](https://img.shields.io/badge/AWS_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white)
@@ -8,49 +12,73 @@
 ![Apache Superset](https://img.shields.io/badge/Apache_Superset-20A6C9?style=for-the-badge&logo=apachesuperset&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
+![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud-F80000?style=for-the-badge&logo=oracle&logoColor=white)
+![Tailscale](https://img.shields.io/badge/Tailscale-242424?style=for-the-badge&logo=tailscale&logoColor=white)
+
+![Records](https://img.shields.io/badge/Records-45.9M%2B-success?style=flat-square)
+![Storage](https://img.shields.io/badge/Storage_Reduction-81.5%25-blue?style=flat-square)
+![Charts](https://img.shields.io/badge/Charts-17-FFD700?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-7%2F7-success?style=flat-square)
+
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-View_Analytics-FFD700?style=for-the-badge)](https://nyc311-analytics.tail5582d5.ts.net/superset/dashboard/nyc-311-analytics/?standalone=1)
+
+[Overview](#-project-overview) • [Architecture](#-architecture) • [ETL](#-pipeline-logic-etl) • [Data Quality](#-data-quality) • [Dashboard](#-dashboard) • [Deployment](#-cloud-deployment) • [Quick Start](#-getting-started)
+
 An end-to-end batch data engineering project that transforms **45.9 million NYC 311 service requests** into an analytics-ready data warehouse using a Medallion Architecture.
 
 The project covers API ingestion, cloud object storage, schema standardization, large-scale data transformation, data quality validation, dimensional modeling, analytical SQL, and business intelligence.
 
 ---
 
-## Table of Contents
+## 📑 Table of Contents
 
-- [Project Overview](#project-overview)
-- [Key Metrics](#key-metrics)
-- [Architecture](#architecture)
-- [Technology Stack](#technology-stack)
-- [Data Sources](#data-sources)
-- [Data Pipeline](#data-pipeline)
-- [Dimensional Data Model](#dimensional-data-model)
-- [Data Quality](#data-quality)
-- [Analytics Layer](#analytics-layer)
-- [Dashboard](#dashboard)
-- [Repository Structure](#repository-structure)
-- [Getting Started](#getting-started)
-- [Testing](#testing)
-- [Technical Decisions](#technical-decisions)
-- [Limitations and Future Improvements](#limitations-and-future-improvements)
-- [Documentation](#documentation)
-- [Author](#author)
+- [Live Interactive Dashboard](#-live-interactive-dashboard)
+- [Dashboard Preview](#-dashboard-preview)
+- [Project Overview](#-project-overview)
+- [Key Metrics](#-key-metrics)
+- [Architecture](#-architecture)
+- [Technology Stack](#-technology-stack)
+- [Data Sources](#-data-sources)
+- [Pipeline Logic (ETL)](#-pipeline-logic-etl)
+- [Data Pipeline](#-data-pipeline)
+- [Dimensional Data Model](#-dimensional-data-model)
+- [Data Quality](#-data-quality)
+- [Analytics Layer](#-analytics-layer)
+- [Dashboard](#-dashboard)
+- [Cloud Deployment](#-cloud-deployment)
+- [Repository Structure](#-repository-structure)
+- [Getting Started](#-getting-started)
+- [Testing](#-testing)
+- [Engineering Challenges & Solutions](#-engineering-challenges--solutions)
+- [Technical Decisions](#-technical-decisions)
+- [Limitations and Future Improvements](#-limitations-and-future-improvements)
+- [Documentation](#-documentation)
+- [Author](#-author)
+- [License](#-license)
 
 ---
 
 ## 🌐 Live Interactive Dashboard
 
-[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-View_Analytics-FFD700?style=for-the-badge)](https://nyc311-analytics.tail5582d5.ts.net/superset/dashboard/nyc-311-analytics/?standalone=1)
+[Open the interactive dashboard](https://nyc311-analytics.tail5582d5.ts.net/superset/dashboard/nyc-311-analytics/?standalone=1)
 
 Explore 45.9 million NYC 311 service requests through an interactive Apache Superset dashboard featuring 17 analytical visualizations.
 
 - **Hosting:** Oracle Cloud Infrastructure
 - **Visualization:** Apache Superset
 - **Analytics Database:** DuckDB
-- **Secure Public Access:** Tailscale Funnel (HTTPS)
+- **Public HTTPS Access:** Tailscale Funnel (HTTPS)
 - **Authentication:** No login required for dashboard viewers.
 
 ---
 
-## Project Overview
+## 🎬 Dashboard Preview
+
+![Dashboard Overview](dashboards/screenshots/01_dashboard_overview.png)
+
+---
+
+## 🎯 Project Overview
 
 NYC 311 is New York City's non-emergency service request system, covering complaints and requests related to housing, transportation, sanitation, noise, infrastructure, and other public services.
 
@@ -70,7 +98,7 @@ This project consolidates two historical and contemporary NYC Open Data datasets
 
 ---
 
-## Key Metrics
+## 📌 Key Metrics
 
 | Metric | Result |
 |---|---:|
@@ -96,7 +124,7 @@ All figures represent the processed project snapshot rather than live NYC Open D
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
 The project follows a three-layer Medallion Architecture, separating raw ingestion, standardized processing, and analytical consumption.
 
@@ -149,7 +177,7 @@ Detailed architecture: [Architecture Documentation](docs/architecture.md)
 
 ---
 
-## Technology Stack
+## 🧰 Technology Stack
 
 | Technology | Purpose |
 |---|---|
@@ -163,7 +191,9 @@ Detailed architecture: [Architecture Documentation](docs/architecture.md)
 | DuckDB | Analytical data warehouse |
 | SQL | Dimensional modeling and analytics |
 | Apache Superset | Business intelligence |
-| Docker | Local Superset deployment |
+| Docker | Local and cloud Superset deployment |
+| Oracle Cloud Infrastructure | ARM64 dashboard hosting |
+| Tailscale Funnel | Public HTTPS dashboard access |
 | PostgreSQL | Superset metadata database |
 | Redis | Superset caching infrastructure |
 | Pytest | Automated testing |
@@ -172,7 +202,7 @@ Detailed architecture: [Architecture Documentation](docs/architecture.md)
 
 ---
 
-## Data Sources
+## 📦 Data Sources
 
 The project uses publicly available datasets from NYC Open Data.
 
@@ -189,7 +219,41 @@ The source datasets contain differences in schema and field availability. These 
 
 ---
 
-## Data Pipeline
+## ⚙️ Pipeline Logic (ETL)
+
+```mermaid
+flowchart TD
+    A([Start]) --> B["Extract: Socrata API / Python Requests"]
+    B --> C["Bronze: Raw CSV on AWS S3"]
+    C --> D["Transform: Polars batch processing"]
+    D --> E["Schema alignment, timestamp parsing and quality flags"]
+    E --> F["Silver: Year-partitioned Parquet on S3"]
+    F --> G["Save batch progress / resume checkpoints"]
+    G --> H{"More batches?"}
+    H -->|Yes| D
+    H -->|No| I["Load: DuckDB Gold warehouse"]
+    F --> V["Spark: Silver reading and validation"]
+    I --> J["Fact table + 5 dimensions"]
+    J --> K["6 analytical KPI tables"]
+    K --> L["Superset-compatible DuckDB database"]
+    L --> M["Apache Superset: 17 charts"]
+    M --> N([Analytics ready])
+```
+
+| Stage | Logic | Output |
+|---|---|---|
+| Extract | Batch ingestion from two Socrata datasets | Raw CSV objects |
+| Transform | Schema standardization, quality flags and timestamp handling | 61-column Silver dataset |
+| Persist | Parquet serialization, year partitioning and progress tracking | Restartable Silver processing |
+| Validate | Spark reads and data quality checks | Validated analytical inputs |
+| Load | DuckDB dimensional modeling and KPI aggregation | Fact, dimensions and six KPI tables |
+| Serve | Compatible DuckDB database and Superset | Interactive BI dashboard |
+
+This is a batch snapshot pipeline, not a continuously scheduled or streaming workflow. The diagram summarizes logical stages rather than a single executable orchestrator.
+
+---
+
+## 🔄 Data Pipeline
 
 ### Bronze Layer — Raw Ingestion
 
@@ -250,7 +314,7 @@ DuckDB provides the analytical execution engine for this layer.
 
 ---
 
-## Dimensional Data Model
+## 🗄️ Dimensional Data Model
 
 The Gold warehouse follows a star-schema design.
 
@@ -280,7 +344,7 @@ Detailed model: [Data Model Documentation](docs/data_model.md)
 
 ---
 
-## Data Quality
+## 🛡️ Data Quality
 
 Data quality validation is implemented across the Silver and Gold layers.
 
@@ -317,7 +381,7 @@ Detailed audit methodology: [Data Quality Documentation](docs/data_quality.md)
 
 ---
 
-## Analytics Layer
+## 📈 Analytics Layer
 
 Six analytical tables support dashboard queries without requiring every visualization to aggregate the complete fact table.
 
@@ -343,7 +407,7 @@ The substantial difference between average and median resolution times indicates
 
 ---
 
-## Dashboard
+## 📊 Dashboard
 
 The Apache Superset dashboard contains 17 charts organized into seven analytical sections.
 
@@ -399,7 +463,32 @@ The archive contains dashboard configuration assets. The underlying analytical d
 
 ---
 
-## Repository Structure
+## ☁️ Cloud Deployment
+
+The dashboard has been migrated to an Oracle Cloud ARM64 VM using Docker Compose. Only the six analytical Gold tables are needed by the dashboard runtime; the complete fact warehouse remains separate.
+
+```mermaid
+flowchart TD
+    A["Public browser"] -->|HTTPS| B["Tailscale Funnel"]
+    subgraph OCI["Oracle Cloud ARM64 VM"]
+        B --> C["Apache Superset 6.0.0 / localhost:8088"]
+        C --> D[("DuckDB: six Gold KPI tables")]
+        C --> E[("PostgreSQL: metadata")]
+        C --> F[("Redis: cache and rate limiting")]
+    end
+```
+
+- Dashboard-specific public role with anonymous viewing and restricted administrative access.
+- Superset bound to localhost; public HTTPS traffic is forwarded through Tailscale Funnel.
+- Redis-backed rate limiting and caching configured.
+- DuckDB analytical database mounted read-only.
+- Stable hostname while the VM, tailnet and Funnel remain available.
+
+The deployment is a portfolio demonstration, not a production availability or security guarantee. Full load testing and independent security validation have not been completed.
+
+---
+
+## 📁 Repository Structure
 
 ```text
 nyc-311-data-engineering/
@@ -446,7 +535,7 @@ nyc-311-data-engineering/
 
 ---
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -511,7 +600,7 @@ Full-scale execution requires appropriate AWS permissions, storage capacity, and
 
 ---
 
-## Testing
+## 🧪 Testing
 
 Automated tests validate selected transformation, schema, database, and execution-safety behaviors.
 
@@ -537,7 +626,23 @@ The automated tests are focused unit and safety tests rather than full-scale int
 
 ---
 
-## Technical Decisions
+## 🧩 Engineering Challenges & Solutions
+
+| Challenge | Implemented approach |
+|---|---|
+| Processing 45.9M records | Polars batch transformations |
+| Large raw storage footprint | Parquet storage with 81.5% approximate reduction |
+| Different source schemas | Unified 61-column Silver schema |
+| Interrupted processing | Batch progress tracking and checkpoints |
+| Invalid timestamps | Explicit data quality flags and duration rules |
+| Dashboard query workload | Six pre-aggregated analytical tables |
+| DuckDB file-version incompatibility | Separate Superset-compatible database |
+| Restricted cloud ingress | Outbound Tailscale Funnel |
+| Temporary public URLs | Stable Tailscale hostname |
+
+---
+
+## 🧠 Technical Decisions
 
 | Decision | Rationale |
 |---|---|
@@ -552,25 +657,32 @@ The automated tests are focused unit and safety tests rather than full-scale int
 | Star Schema | Consistent dimensional analysis |
 | Pre-aggregated KPI Tables | Reduced dashboard query workload |
 | Apache Superset | Open-source business intelligence |
-| Docker | Isolated local BI deployment |
+| Docker | Isolated local and cloud BI deployment |
+| Tailscale Funnel | Public HTTPS access without opening a Superset inbound port |
 | Environment Variables | Separation of credentials from source code |
 
 A separate DuckDB database compatible with the Superset container runtime was created from exported Gold analytical tables to address database file-version compatibility.
 
 ---
 
-## Limitations and Future Improvements
+## 🗺️ Limitations and Future Improvements
 
 ### Current Limitations
 
 - The project processes a batch snapshot rather than a live data stream.
 - Pipeline execution is not managed by a centralized orchestrator.
-- Apache Superset is deployed locally.
+- Cloud dashboard availability depends on the VM and Tailscale service.
 - Full-scale integration tests are not included.
 - A fresh-environment installation has not been independently validated.
 - Raw datasets and database files are excluded from version control.
-- Dashboard import into a separate Superset environment has not been validated.
+- Cloud dashboard migration was completed; full independent security and load testing remain outstanding.
 - The development notebook requires appropriate local resources and configuration.
+
+### Completed Deployment Milestones
+
+- [x] Cloud-hosted Superset dashboard
+- [x] Dashboard migration to a separate Superset environment
+- [x] Public HTTPS Funnel configuration
 
 ### Future Improvements
 
@@ -581,12 +693,12 @@ A separate DuckDB database compatible with the Superset container runtime was cr
 - Infrastructure as Code using Terraform.
 - Centralized logging and pipeline monitoring.
 - Data lineage and metadata management.
-- Cloud-hosted dashboard deployment.
+- Deployment automation and availability monitoring.
 - Expanded integration and performance testing.
 
 ---
 
-## Documentation
+## 📚 Documentation
 
 | Document | Description |
 |---|---|
@@ -602,16 +714,14 @@ A separate DuckDB database compatible with the Superset container runtime was cr
 
 **Nihat Rzaguluzada**
 
-Data Analyst & Engineer | Information Technologies Undergraduate
+Information Technology Student | Aspiring Data Engineer
 
-[![GitHub](https://img.shields.io/badge/GitHub-nihatrza-181717?style=for-the-badge&logo=github)](https://github.com/nihatrza)
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nihat%20Rzaguluzada-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/nihat-rzaguluzada/)
+- [GitHub](https://github.com/nihatrza)
+- [LinkedIn](https://www.linkedin.com/in/nihat-rzaguluzada/)
 
 ---
 
-
-## License
+## 📄 License
 
 See the [LICENSE](LICENSE) file for licensing information.
 
