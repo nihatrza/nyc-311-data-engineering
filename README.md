@@ -598,16 +598,18 @@ A separate DuckDB database compatible with the Superset container runtime was cr
 
 ---
 
-## Author
+## 👤 Author
 
 **Nihat Rzaguluzada**
 
-Information Technology Student | Aspiring Data Engineer
+Data Analyst & Engineer | Information Technologies Undergraduate
 
-- [GitHub](https://github.com/nihatrza)
-- [LinkedIn](https://www.linkedin.com/in/nihat-rzaguluzada/)
+[![GitHub](https://img.shields.io/badge/GitHub-nihatrza-181717?style=for-the-badge&logo=github)](https://github.com/nihatrza)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nihat%20Rzaguluzada-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/nihat-rzaguluzada/)
 
 ---
+
 
 ## License
 
