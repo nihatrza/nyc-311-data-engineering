@@ -222,7 +222,7 @@ The source datasets contain differences in schema and field availability. These 
 ## ⚙️ Pipeline Logic (ETL)
 
 ```mermaid
-flowchart TD
+flowchart LR
     A([Start]) --> B["Extract: Socrata API / Python Requests"]
     B --> C["Bronze: Raw CSV on AWS S3"]
     C --> D["Transform: Polars batch processing"]
