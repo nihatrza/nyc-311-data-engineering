@@ -1,0 +1,16 @@
+﻿# AWS
+boto3==1.44.7
+
+# Data Processing
+polars==2.1.0
+pyspark==4.2.0
+
+# Data Warehouse
+duckdb==2.0.0
+
+# API and Configuration
+requests==2.34.2
+python-dotenv==1.2.1
+
+# Testing
+pytest==9.0.3
